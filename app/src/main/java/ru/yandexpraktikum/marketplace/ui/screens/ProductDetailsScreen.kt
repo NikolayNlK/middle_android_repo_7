@@ -1,5 +1,6 @@
 package ru.yandexpraktikum.marketplace.ui.screens
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -30,6 +31,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import kotlinx.coroutines.launch
@@ -74,13 +77,17 @@ fun ProductDetailsScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(16.dp)
+                    .semantics(mergeDescendants = true) {}
             ) {
                 AsyncImage(
                     model = product.imageUrl,
                     contentDescription = null,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(300.dp),
+                        .height(300.dp)
+                        .semantics {
+                            contentDescription = product.name
+                        },
                     contentScale = ContentScale.Crop
                 )
                 
@@ -107,7 +114,7 @@ fun ProductDetailsScreen(
                 
                 Spacer(modifier = Modifier.weight(1f))
 
-                // val buttonDescription = stringResource(R.string.add_product_to_cart, product.name)
+                val buttonDescription = stringResource(R.string.add_product_to_cart, product.name)
                 Button(
                     onClick = {
                         scope.launch {
@@ -118,6 +125,9 @@ fun ProductDetailsScreen(
                         }
                     },
                     modifier = Modifier.fillMaxWidth()
+                        .semantics {
+                            contentDescription = buttonDescription
+                        }
                 ) {
                     Icon(
                         Icons.Default.ShoppingCart,
